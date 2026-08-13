@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Training Programs — OUTLAW LIFTING</title>
+<link rel="canonical" href="https://outlawlifting.co/programs/">
+<meta name="description" content="OUTLAW training programs — The Outlaw Method, Black Iron, 315, Outcast, Unchained, Renegade and more. Strength, physique, hybrid and fat-loss programs. Join The Blacklist.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+
+<div class="promo">Free shipping on U.S. orders <b>$75+</b> &nbsp;·&nbsp; Code <b>OUTLAW</b> = free creatine over $25</div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/"><img src="/assets/brand/caden-logo.png" alt="Outlaw Lifting"></a>
+    <button class="burger" onclick="toggleNav()" aria-label="Menu">☰</button>
+    <nav class="nav-links" id="nav-links">
+      <a href="/shop/">Supplements</a><a href="/programs/">Programs</a><a href="/apparel/">Apparel</a>
+      <a href="/about/">Our Story</a><a href="/athletes/">Athletes</a>
+    </nav>
+    <div class="nav-right"><button class="icon-btn" onclick="openDrawer()">Cart <span class="cart-count">0</span></button></div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="crumb"><a href="/">Home</a> / Programs</p>
+    <h1>Train Like An Outlaw</h1>
+    <p>These aren’t “12-week programs.” They’re a movement. Pick your path — strength, physique, hybrid or fat loss — and ride with the gang.</p>
+  </div>
+</section>
+
+<!-- FLAGSHIP -->
+<section class="section-dark" style="padding-bottom:50px">
+  <div class="wrap">
+    <div class="flagship">
+      <div class="flagship-media"><img src="/assets/programs/outlaw-method.jpg" alt="The Outlaw Method"></div>
+      <div class="flagship-copy">
+        <span class="badge">Flagship Program</span>
+        <h2>The Outlaw Method</h2>
+        <p class="tl">Where every outlaw starts.</p>
+        <p class="lead">Strength, muscle, athleticism and conditioning in one complete system. The program everyone starts with — built to make you dangerous in every direction.</p>
+        <div class="flagship-feats"><span>Strength</span><span>Muscle</span><span>Athleticism</span><span>Conditioning</span></div>
+        <div class="buy-row" style="margin-top:22px">
+          <span class="pprice" style="font-family:var(--head);font-weight:700;font-size:1.4rem;color:#fff;margin-right:18px">$79</span>
+          <button class="btn" onclick="addProgram('outlaw-method')">Get The Method</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GROUPED PROGRAMS -->
+<section class="section-ink2">
+  <div class="wrap" id="prog-groups"><!-- injected by JS --></div>
+</section>
+
+<!-- BLACKLIST MEMBERSHIP -->
+<section class="section-dark">
+  <div class="wrap">
+    <div class="blacklist">
+      <div>
+        <p class="eyebrow">Monthly Membership</p>
+        <h2>The Blacklist</h2>
+        <p class="tl">Welcome to the Blacklist.</p>
+        <p>Every program. The private Discord. Weekly form checks. Monthly challenges. The inner circle that trains together and answers to no one.</p>
+      </div>
+      <div class="bl-buy">
+        <div class="bl-price">$29<small>/mo</small></div>
+        <button class="btn" style="margin-top:14px" onclick="addProgram('blacklist')">Join The Blacklist</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand"><img src="/assets/brand/caden-logo.png" alt="Outlaw Lifting"><p>Strength, physique &amp; hybrid programs and clinically-dosed supplements for lifters who don’t ask permission.</p>
+        <div class="foot-social"><a href="https://tiktok.com/@outlaw.fit" target="_blank" rel="noopener" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3v3.2a5.4 5.4 0 0 0 3.8 1.6v3.1a8.4 8.4 0 0 1-3.8-.9v5.6A6 6 0 1 1 10 9.6v3.3a2.8 2.8 0 1 0 2 2.7V3h4z"/></svg></a></div>
+      </div>
+      <div class="foot-col"><h4>Train</h4><a href="/programs/">All Programs</a><a href="/programs/#strength">Strength</a><a href="/programs/#physique">Physique</a><a href="/programs/#blacklist">The Blacklist</a></div>
+      <div class="foot-col"><h4>Shop</h4><a href="/shop/">Supplements</a><a href="/apparel/">Apparel</a></div>
+      <div class="foot-col"><h4>Support</h4><a href="mailto:hello@outlawlifting.co">Contact</a><a href="/about/">Our Story</a><a href="/athletes/">Athletes</a></div>
+    </div>
+    <p class="disclaimer">* Training programs are general fitness education, not medical advice — consult a physician before starting any program. Product renders and program covers shown are brand concepts for an in-development lineup.</p>
+    <div class="foot-bottom"><span>© 2026 Outlaw Lifting · An Outlaw Holdings company</span><span>Strength without permission.</span></div>
+  </div>
+</footer>
+
+<div class="drawer-bg" id="drawer-bg" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head"><h3>Your Saddlebag</h3><button onclick="closeDrawer()">×</button></div>
+  <div class="drawer-body" id="drawer-body"></div>
+  <div class="drawer-foot"><div class="tot"><span>Subtotal</span><span id="drawer-total">$0.00</span></div>
+    <button class="btn block" onclick="toast('Checkout coming soon — wiring to Shopify')">Checkout</button></div>
+</aside>
+
+<script src="/assets/js/site.js"></script>
+<script>
+  const ORDER=['Strength','Physique','Hybrid','Fat Loss','Beginner'];
+  const kick={Strength:'Get strong',Physique:'Build the look',Hybrid:'Do it all',['Fat Loss']:'Get lean',Beginner:'Start here'};
+  const host=document.getElementById('prog-groups');
+  host.innerHTML=ORDER.map(g=>{
+    const items=PROGRAMS.filter(p=>p.group===g);
+    if(!items.length) return '';
+    const id=g.toLowerCase().replace(/ /g,'');
+    return `<div class="prog-group" id="${id}">
+      <div class="prog-group-head"><h3>${g}</h3><span class="kicker">${kick[g]||''}</span><span class="ln"></span></div>
+      <div class="grid cols-4" id="grp-${id}"></div>
+    </div>`;
+  }).join('');
+  ORDER.forEach(g=>{ const id=g.toLowerCase().replace(/ /g,''); renderPrograms('grp-'+id, PROGRAMS.filter(p=>p.group===g)); });
+</script>
+</body>
+</html>
